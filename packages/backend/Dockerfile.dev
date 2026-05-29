@@ -1,0 +1,19 @@
+FROM node:20-alpine
+# RUN npm config set registry https://mirror2.chabokan.net/npm/
+
+WORKDIR /app
+
+# Copy all package files first
+COPY package*.json ./
+COPY packages/backend/package.json ./packages/backend/
+COPY packages/frontend/package.json ./packages/frontend/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install with legacy-peer-deps
+RUN npm install --legacy-peer-deps
+
+# Copy source code
+COPY . .
+
+EXPOSE 3000
+CMD ["npm", "run", "dev:backend"]

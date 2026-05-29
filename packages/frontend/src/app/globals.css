@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  /* تعریف متغیرهای تم در سیستم جدید تایلویند ۴ */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-card: hsl(var(--card));
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+  }
+}
+
+@layer base {
+  * {
+    /* در نسخه ۴ اگر @apply خطا داد، مستقیم از ویژگی CSS استفاده می‌کنیم */
+    border-color: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "xennic-websit-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/backend",
+    "packages/frontend",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "8.2.2",
+    "typescript": "5.7.2"
+  },
+  "overrides": {
+    "@nestjs/common": "10.4.22",
+    "@nestjs/core": "10.4.22"
+  },
+  "dependencies": {
+    "cache-manager-redis-yet": "^5.1.5"
+  }
+}

@@ -1,0 +1,20 @@
+FROM node:20-alpine
+
+# استفاده از آینه لیارا که پایدارتر نشان داده شد
+# RUN npm config set registry https://package-mirror.liara.ir/repository/npm/
+
+WORKDIR /app
+
+# کپی کردن فایل‌های ضروری برای نصب پکیج‌ها
+COPY package*.json ./
+COPY packages/frontend/package.json ./packages/frontend/
+COPY packages/shared/package.json ./packages/shared/
+
+# نصب پکیج‌ها - این مرحله زمان‌بر است، لطفا صبور باشید
+RUN npm install --legacy-peer-deps
+
+# کپی بقیه کدها
+COPY . .
+
+EXPOSE 3001
+CMD ["npm", "run", "dev:frontend"]

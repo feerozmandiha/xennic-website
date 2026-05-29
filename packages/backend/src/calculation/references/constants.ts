@@ -1,0 +1,9 @@
+export const ELECTRICAL_CONSTANTS = {
+  RESISTIVITY: {
+    COPPER: 0.01724, // Ω·mm²/m at 20°C (IEC 60287)
+    ALUMINUM: 0.02826 // Ω·mm²/m at 20°C (IEC 60287)
+  },
+  DEFAULT_PF: 0.85,
+  VOLTAGE_LEVELS: [230, 400, 11000, 20000, 33000],
+  GRAVITY: 9.81
+};

@@ -1,0 +1,77 @@
+networks:
+  xennic-websit-net:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: xennic-websit-postgres
+    networks:
+      - xennic-websit-net
+    environment:
+      - POSTGRES_USER=xennic
+      - POSTGRES_PASSWORD=xennic123
+      - POSTGRES_DB=xennic 
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xennic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: xennic-websit-redis
+    networks:
+      - xennic-websit-net
+    ports:
+      - "6380:6379"  # تغییر از 6380 به 6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    container_name: xennic-websit-backend
+    networks:
+      - xennic-websit-net
+    build:
+      context: .
+      dockerfile: packages/backend/Dockerfile.dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+      container_name: xennic-websit-frontend
+      networks:
+        - xennic-websit-net
+      build:
+        context: .
+        dockerfile: packages/frontend/Dockerfile.dev
+      volumes:
+        - .:/app
+        - /app/node_modules
+      ports:
+        - "3001:3001"
+      environment:
+        - NODE_ENV=development
+        - NEXT_PUBLIC_API_URL=http://backend:3000
+      depends_on:
+        - backend
+
+volumes:
+  postgres_data:
